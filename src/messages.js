@@ -8,6 +8,7 @@
 // -----------------------------------------------------------------------------
 
 import { localize, pick } from './i18n.js';
+import { dateFormatter } from './dateFormatter.js';
 
 const LOCALES = { en: 'en-GB', fr: 'fr-BE', de: 'de-BE', es: 'es-ES', nl: 'nl-BE' };
 
@@ -17,7 +18,7 @@ const locale = (language) => LOCALES[language] ?? LOCALES.en;
 export function formatDate(date, language, { weekday = 'long', month = 'long' } = {}) {
   // The date is a calendar day: format it at UTC midnight, in UTC, so no time
   // zone can move it to the day before.
-  return new Intl.DateTimeFormat(locale(language), {
+  return dateFormatter(locale(language), {
     timeZone: 'UTC',
     weekday,
     day: 'numeric',
